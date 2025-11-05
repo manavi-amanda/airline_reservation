@@ -107,6 +107,20 @@ router.put("/cancel/:id", async (req, res) => {
   }
 });
 
+//get all bookings for logged in user
+router.get("/", async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const bookings = await Booking.find({ user: userId })
+      .populate("flight"); // ✅ Populate flight details
+
+    res.json(bookings);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+
 
 
 module.exports = router;

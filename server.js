@@ -1,10 +1,17 @@
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
-
+const cors = require("cors"); // <--- import cors
 
 const app = express();
 app.use(express.json());
+
+// Enable CORS for frontend
+app.use(cors({
+  origin: "http://localhost:3000", 
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
 
 // Import middleware
 const authMiddleware = require("./middleware/authMiddleware");
@@ -13,7 +20,7 @@ const authMiddleware = require("./middleware/authMiddleware");
 const userRoutes = require("./routes/userRoutes");       // login/register
 const flightRoutes = require("./routes/flightRoutes");   // flights
 const bookingRoutes = require("./routes/bookingRoutes"); // bookings
-const profileRoutes = require("./routes/profileRoutes");   // Profile operations
+const profileRoutes = require("./routes/profileRoutes"); // Profile operations
 
 // Routes that don't require authentication
 app.use("/api/users", userRoutes); 
@@ -21,7 +28,7 @@ app.use("/api/users", userRoutes);
 // Routes that require authentication
 app.use("/api/flights", authMiddleware, flightRoutes);  
 app.use("/api/bookings", authMiddleware, bookingRoutes);
-app.use("/api/users", authMiddleware, profileRoutes);
+app.use("/api/profile", authMiddleware, profileRoutes);
 
 // Connect to MongoDB and start server
 const PORT = process.env.PORT || 5000;
