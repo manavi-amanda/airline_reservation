@@ -25,7 +25,7 @@ router.get("/", async (req, res) => {
 });
 
 // Get single flight by ID
-router.get("/:id", async (req, res) => {
+router.get("/api/flights/:id", async (req, res) => {
   try {
     const flight = await Flight.findById(req.params.id);
     if (!flight) return res.status(404).json({ msg: "Flight not found" });

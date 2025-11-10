@@ -48,7 +48,7 @@ router.post(
   }
 );
 
-//Login
+///Login
 router.post(
   "/login",
   [
@@ -56,35 +56,40 @@ router.post(
     body("password").notEmpty()
   ],
   async (req, res) => {
-    // Validate request
     const errors = validationResult(req);
     if (!errors.isEmpty()) return res.status(400).json({ errors: errors.array() });
 
     try {
       const { email, password } = req.body;
-
-      // Find user by email
       const user = await User.findOne({ email });
       if (!user) return res.status(400).json({ msg: "User not found" });
 
-      // Compare password with hashed password
       const validPassword = await bcrypt.compare(password, user.passwordHash);
       if (!validPassword) return res.status(400).json({ msg: "Invalid password" });
 
-      // Generate JWT token
       const token = jwt.sign(
         { id: user._id, email: user.email, username: user.username },
         SECRET_KEY,
-        { expiresIn: "1h" } // Token valid for 1 hour
+        { expiresIn: "1h" }
       );
 
-      // Send token & user info
-      res.json({ token, userId: user._id, username: user.username });
+      // ✅ send a full user object here
+      const userData = {
+        id: user._id,
+        username: user.username,
+        email: user.email,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        phone: user.phone,
+      };
+
+      res.json({ token, user: userData });
     } catch (err) {
       res.status(500).json({ error: err.message });
     }
   }
 );
+
 
 // Logout
 router.post("/logout", (req, res) => {

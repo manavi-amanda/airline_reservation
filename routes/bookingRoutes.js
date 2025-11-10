@@ -7,8 +7,7 @@ const router = express.Router();
 // Create a booking
 router.post("/", async (req, res) => {
   try {
-    const { user, flight, seatClass, seatsBooked } = req.body;
-
+    const { user, flight, seatClass, seatsBooked, departureDate, returnDate } = req.body;
     // find flight
     const flightDoc = await Flight.findById(flight);
     if (!flightDoc) return res.status(404).json({ msg: "Flight not found" });
@@ -23,7 +22,7 @@ router.post("/", async (req, res) => {
     await flightDoc.save();
 
     // create booking
-    const booking = new Booking({ user, flight, seatClass, seatsBooked });
+    const booking = new Booking({ user, flight, seatClass, seatsBooked, departureDate, returnDate });
     await booking.save();
 
     res.status(201).json({ msg: "Booking confirmed", booking });

@@ -7,7 +7,9 @@ const bookingSchema = new mongoose.Schema(
     seatClass: { type: String, enum: ["economy", "business", "firstClass"], required: true },
     seatsBooked: { type: Number, required: true },
     status: { type: String, enum: ["confirmed", "cancelled"], default: "confirmed" },
-    bookingDate: { type: Date, default: Date.now }
+    bookingDate: { type: Date, default: Date.now },
+    departureDate: { type: Date, required: true },
+    returnDate: { type: Date }
   },
   { timestamps: true }
 );
