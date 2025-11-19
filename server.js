@@ -1,7 +1,8 @@
 require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
-const cors = require("cors"); // <--- import cors
+const cors = require("cors");
+const mlRoutes = require("./routes/mlRoutes");
 
 const app = express();
 app.use(express.json());
@@ -13,19 +14,22 @@ app.use(cors({
   credentials: true
 }));
 
+// ML Routes
+app.use("/api/ml", mlRoutes);
+
 // Import middleware
 const authMiddleware = require("./middleware/authMiddleware");
 
-// Import routes
-const userRoutes = require("./routes/userRoutes");       // login/register
-const flightRoutes = require("./routes/flightRoutes");   // flights
-const bookingRoutes = require("./routes/bookingRoutes"); // bookings
-const profileRoutes = require("./routes/profileRoutes"); // Profile operations
+// Import other routes
+const userRoutes = require("./routes/userRoutes");
+const flightRoutes = require("./routes/flightRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
-// Routes that don't require authentication
+// Public routes
 app.use("/api/users", userRoutes); 
 
-// Routes that require authentication
+// Protected routes
 app.use("/api/flights", authMiddleware, flightRoutes);  
 app.use("/api/bookings", authMiddleware, bookingRoutes);
 app.use("/api/profile", authMiddleware, profileRoutes);
