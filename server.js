@@ -3,6 +3,7 @@ const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
 const mlRoutes = require("./routes/mlRoutes");
+const flightRadarRoutes = require("./routes/flightradarRoutes");
 
 const app = express();
 app.use(express.json());
@@ -33,6 +34,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/flights", authMiddleware, flightRoutes);  
 app.use("/api/bookings", authMiddleware, bookingRoutes);
 app.use("/api/profile", authMiddleware, profileRoutes);
+app.use("/api/fr24", flightRadarRoutes);
 
 // Connect to MongoDB and start server
 const PORT = process.env.PORT || 5000;
