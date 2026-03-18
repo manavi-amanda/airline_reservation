@@ -26,12 +26,14 @@ const userRoutes = require("./routes/userRoutes");
 const flightRoutes = require("./routes/flightRoutes");
 const bookingRoutes = require("./routes/bookingRoutes");
 const profileRoutes = require("./routes/profileRoutes");
+const openSkyRoutes = require("./routes/openskyRoutes");
 
 // Public routes
-app.use("/api/users", userRoutes); 
+app.use("/api/users", userRoutes);
+app.use("/api/opensky", openSkyRoutes);
 
 // Protected routes
-app.use("/api/flights", authMiddleware, flightRoutes);  
+app.use("/api/flights", flightRoutes);  
 app.use("/api/bookings", authMiddleware, bookingRoutes);
 app.use("/api/profile", authMiddleware, profileRoutes);
 app.use("/api/fr24", flightRadarRoutes);
